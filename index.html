@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataLens — File Explorer & Visualizer</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="loader"><div class="spinner"></div><p>Parsing file…</p></div>
+
+<header>
+  <div class="header-left">
+    <h1>Data<span>Extractor</span></h1>
+    <p>File Explorer &amp; Visualizer</p>
+  </div>
+  <button id="reset-btn" style="display:none">↩ New file</button>
+</header>
+
+<main>
+
+  <!-- UPLOAD -->
+  <section id="upload-section">
+    <div id="drop-zone">
+      <input type="file" id="file-input" accept=".json,.csv,.xml,.xlsx,.xls" />
+      <div class="dz-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+          <polyline points="7 9 12 4 17 9"/>
+          <line x1="12" y1="4" x2="12" y2="16"/>
+        </svg>
+      </div>
+      <h2>Drop your file here</h2>
+      <p>or click to browse — supports JSON, CSV, XML, XLSX</p>
+    </div>
+    <div class="format-pills">
+      <span class="pill json">JSON</span>
+      <span class="pill csv">CSV</span>
+      <span class="pill xml">XML</span>
+      <span class="pill xlsx">XLSX / XLS</span>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <div id="content">
+    <!-- file info -->
+    <div id="file-info-bar"></div>
+
+    <!-- tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="schema">Schema</button>
+      <button class="tab-btn" data-tab="preview">Preview</button>
+      <button class="tab-btn" data-tab="viz">Visualise</button>
+    </div>
+
+    <!-- SCHEMA TAB -->
+    <div class="tab-panel active" id="tab-schema">
+      <div class="summary-row" id="summary-row"></div>
+      <div class="schema-grid" id="schema-grid"></div>
+    </div>
+
+    <!-- PREVIEW TAB -->
+    <div class="tab-panel" id="tab-preview">
+      <div class="table-wrap">
+        <table id="preview-table"></table>
+      </div>
+    </div>
+
+    <!-- VIZ TAB -->
+    <div class="tab-panel" id="tab-viz">
+      <div class="viz-controls">
+        <div class="control-group">
+          <label>Chart type</label>
+          <select id="viz-type">
+            <option value="bar">Bar chart</option>
+            <option value="line">Line chart</option>
+            <option value="pie">Pie / Donut</option>
+            <option value="scatter">Scatter plot</option>
+            <option value="histogram">Histogram</option>
+          </select>
+        </div>
+        <div class="control-group" id="x-group">
+          <label>X axis / Category</label>
+          <select id="viz-x"></select>
+        </div>
+        <div class="control-group" id="y-group">
+          <label>Y axis / Value</label>
+          <select id="viz-y"></select>
+        </div>
+        <div class="control-group" id="bins-group" style="display:none">
+          <label>Bins</label>
+          <input type="number" id="viz-bins" value="15" min="3" max="50" style="min-width:70px;width:70px" />
+        </div>
+        <div class="control-group">
+          <label>Max rows</label>
+          <input type="number" id="viz-maxrows" value="200" min="10" max="5000" style="min-width:80px;width:80px" />
+        </div>
+        <button class="viz-btn" id="add-chart-btn">+ Add chart</button>
+        <button class="viz-btn secondary" id="clear-charts-btn">Clear all</button>
+      </div>
+      <div id="charts-container"></div>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
